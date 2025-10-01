@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <link rel="stylesheet" href="edu.css">
+</head>
+<body>
+    <div class="container">
+        
+        <div id="welcomeScreen" class="screen active">
+            <div class="welcome-content">
+                <h1>📚 Quiz Master</h1>
+                <p class="subtitle">Test your knowledge with interactive quizzes</p>
+                
+                <div class="quiz-setup">
+                    <div class="form-group">
+                        <label for="username">Your Name:</label>
+                        <input type="text" id="username" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category">
+                            <option value="9">General Knowledge</option>
+                            <option value="21">Sports</option>
+                            <option value="22">Geography</option>
+                            <option value="23">History</option>
+                            <option value="18">Computers</option>
+                            <option value="17">Science & Nature</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty:</label>
+                        <select id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="questionCount">Number of Questions:</label>
+                        <select id="questionCount">
+                            <option value="5">5 Questions</option>
+                            <option value="10" selected>10 Questions</option>
+                            <option value="15">15 Questions</option>
+                        </select>
+                    </div>
+                    
+                    <button id="startBtn" class="btn btn-primary">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <div class="user-info">
+                    <span class="user-name" id="displayName"></span>
+                </div>
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <span class="stat-label">Question</span>
+                        <span class="stat-value" id="questionNumber">1/10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="currentScore">0</span>
+                    </div>
+                    <div class="stat timer">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timer">30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-container">
+                    <h2 id="question">Loading question...</h2>
+                </div>
+
+                <div class="options-container" id="optionsContainer">
+                    
+                </div>
+
+                <button id="nextBtn" class="btn btn-secondary" style="display: none;">Next Question</button>
+            </div>
+        </div>
+
+        
+        <div id="resultsScreen" class="screen">
+            <div class="results-content">
+                <div class="results-icon">🎉</div>
+                <h1>Quiz Complete!</h1>
+                <p class="results-name" id="resultName"></p>
+                
+                <div class="score-display">
+                    <div class="final-score">
+                        <span class="score-number" id="finalScore">0</span>
+                        <span class="score-total" id="totalQuestions">/10</span>
+                    </div>
+                    <p class="score-percentage" id="percentage">0%</p>
+                </div>
+
+                <div class="results-details">
+                    <div class="result-item">
+                        <span class="result-label">Correct Answers:</span>
+                        <span class="result-value correct" id="correctAnswers">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Wrong Answers:</span>
+                        <span class="result-value wrong" id="wrongAnswers">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Time Taken:</span>
+                        <span class="result-value" id="timeTaken">0s</span>
+                    </div>
+                </div>
+
+                <div class="performance-message" id="performanceMessage"></div>
+
+                <div class="results-actions">
+                    <button id="retryBtn" class="btn btn-primary">Try Again</button>
+                    <button id="newQuizBtn" class="btn btn-secondary">New Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p>Loading questions...</p>
+        </div>
+    </div>
+
+    <script src="edu.js"></script>
+</body>
+</html>
